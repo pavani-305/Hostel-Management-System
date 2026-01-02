@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Hostel - Emergency Support System</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-container {
+      background-color: #e6e9ea;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 100%;
+      max-width: 450px;
+    }
+    .icon img { width: 40px; margin-bottom: 10px; }
+    h1 { font-size: 24px; margin-bottom: 5px; }
+    .subtitle { color: #555; margin-bottom: 20px; }
+    .tab-buttons {
+      display: flex; justify-content: space-between; gap: 8px; margin-bottom: 20px; flex-wrap: nowrap;
+    }
+    .tab-btn {
+      flex: 1; padding: 8px 12px; border: none; background-color: #eee; cursor: pointer;
+      border-radius: 5px; transition: background-color 0.3s; font-size: 14px; font-weight: 500;
+    }
+    .tab-btn.active { background-color: #4a90e2; color: white; }
+    .form-container { display: none; flex-direction: column; align-items: center; }
+    .form-container.active { display: flex; }
+    input[type="text"], input[type="password"] {
+      padding: 10px; margin: 10px 0; width: 100%; border-radius: 5px; border: 1px solid #ccc;
+    }
+    .login-btn {
+      background-color: #2563eb; color: white; padding: 10px; width: 100%; border: none;
+      border-radius: 5px; cursor: pointer; margin-top: 10px; transition: background-color 0.3s;
+    }
+    .login-btn:hover { background-color: #1d4ed8; }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="icon">
+      <img src="logo.png" alt="Hostel Icon" />
+    </div>
+    <h1>Smart Hostel</h1>
+    <p class="subtitle">Emergency Support System</p>
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab('student')">Student Login</button>
+      <button class="tab-btn" onclick="switchTab('admin')">Hostel Admin Login</button>
+      <button class="tab-btn" onclick="switchTab('mess')">Mess Admin Login</button>
+    </div>
+
+    <div id="student-form" class="form-container active">
+      <h2>Student Login</h2>
+      <input type="text" id="student-id" placeholder="Enter your student ID" />
+      <input type="password" id="student-password" placeholder="Enter your password" />
+      <button class="login-btn" onclick="login('student')">Sign In</button>
+    </div>
+
+    <div id="admin-form" class="form-container">
+      <h2>Hostel Admin Login</h2>
+      <input type="text" id="admin-username" placeholder="Enter admin username" />
+      <input type="password" id="admin-password" placeholder="Enter admin password" />
+      <button class="login-btn" onclick="login('admin')">Login</button>
+    </div>
+
+    <div id="mess-form" class="form-container">
+      <h2>Mess Admin Login</h2>
+      <input type="text" id="mess-username" placeholder="Enter mess admin username" />
+      <input type="password" id="mess-password" placeholder="Enter mess admin password" />
+      <button class="login-btn" onclick="login('mess')">Login</button>
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      const studentForm = document.getElementById("student-form");
+      const adminForm = document.getElementById("admin-form");
+      const messForm = document.getElementById("mess-form");
+      const buttons = document.querySelectorAll(".tab-btn");
+
+      buttons.forEach(btn => btn.classList.remove("active"));
+      studentForm.classList.remove("active");
+      adminForm.classList.remove("active");
+      messForm.classList.remove("active");
+
+      if (tab === "student") {
+        studentForm.classList.add("active");
+        buttons[0].classList.add("active");
+      } else if (tab === "admin") {
+        adminForm.classList.add("active");
+        buttons[1].classList.add("active");
+      } else {
+        messForm.classList.add("active");
+        buttons[2].classList.add("active");
+      }
+    }
+    function login(userType) {
+      localStorage.setItem("loggedIn", "true");
+      localStorage.setItem("userType", userType);
+
+      if (userType === "student") {
+        window.location.href = "Dashboard.html";
+      } else if (userType === "admin") {
+        window.location.href = "Hostel admin.html";
+      } else {
+        window.location.href = "mess admin.html";
+      }
+    }
+  </script>
+</body>
+</html>
